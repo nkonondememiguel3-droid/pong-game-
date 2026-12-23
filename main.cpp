@@ -1,16 +1,20 @@
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_error.h>
-#include <SDL3/SDL_init.h>
-#include <SDL3/SDL_render.h>
-#include <SDL3/SDL_stdinc.h>
-#include <SDL3/SDL_video.h>
+#include <cstdlib>
+#include <exception>
+#include <iostream>
 
 #include "game.h"
 
 int main() {
-  GameState gameState{ 800, 650 };
+    try {
+        GameState gameState{800, 650};
 
-  SDL_Quit();
-  return 0;
+        gameState.run();
+    } catch (const std::exception& e) {
+        std::cerr << "an error occured while running the program. error: " << e.what() << '\n';
+
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
 }
 

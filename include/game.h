@@ -5,12 +5,20 @@
 
 class GameState {
    public:
-    GameState(const int& windowWidth, const int& windowHeight);
+    GameState(int windowWidth, int windowHeight);
     ~GameState();
 
+    bool isGameRunning() const { return this->isRunning_; }
+    void stopGame() { this->isRunning_ = false; }
+
+    void run();
+
    private:
-    GameWindow gameWindow;
-    bool isRunning;
+    GameWindow gameWindow_;
+    bool isRunning_;
+
+    void render();
+    void handleEvents();
 };
 
 #endif  // GAME_H
