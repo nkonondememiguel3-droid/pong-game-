@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "circle.h"
 #include "window.h"
 
 class GameState {
@@ -17,8 +18,11 @@ class GameState {
     GameWindow gameWindow_;
     bool isRunning_;
 
-    void render();
+    Circle ball_;
+
     void handleEvents();
+    void update(float delta);
+    void render();
 };
 
 #endif  // GAME_H
