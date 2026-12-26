@@ -1,9 +1,18 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include <SDL3_mixer/SDL_mixer.h>
+
+#include <memory>
+
 #include "audioDevice.h"
 #include "resource.h"
 #include "window.h"
+
+struct TrackDeleter {
+   public:
+    void operator()(MIX_Track* track) const { MIX_DestroyTrack(track); }
+};
 
 class GameState {
    public:
@@ -22,8 +31,11 @@ class GameState {
 
     SDL_Texture* bgCourt_;
     MIX_Audio* bgSong_;
+    std::unique_ptr<MIX_Track, TrackDeleter> musicTrack_;
 
     bool isRunning_;
+
+    void playSong(MIX_Audio* audio);
 
     void handleEvents();
     void update(float delta);

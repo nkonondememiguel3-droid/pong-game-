@@ -1,12 +1,19 @@
 #include "game.h"
 
+#include <SDL3/SDL_error.h>
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_keycode.h>
+#include <SDL3/SDL_log.h>
+#include <SDL3/SDL_process.h>
+#include <SDL3/SDL_properties.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_timer.h>
+#include <SDL3_mixer/SDL_mixer.h>
 
 #include <cstdint>
+#include <format>
+#include <stdexcept>
 
 #include "resource.h"
 #include "window.h"
@@ -15,13 +22,34 @@ GameState::GameState(int windowWidth, int windowHeight)
     : gameWindow_{windowWidth, windowHeight},
       resource_(gameWindow_.getWindowRenderer(), audioDevice_.getMixer()),
       bgCourt_(resource_.getTexture("fancy-court.png")),
+      bgSong_(resource_.getAudio("pong.mp3")),
       isRunning_{true} {}
 
 GameState::~GameState() {}
 
+void GameState::playSong(MIX_Audio* audio) {
+    // bgSong_ =
+
+    musicTrack_.reset(MIX_CreateTrack(audioDevice_.getMixer()));
+    if (musicTrack_ == nullptr || (MIX_SetTrackAudio(musicTrack_.get(), audio) == false)) {
+        SDL_Log("[GameState::playSong]: music unavailable: %s\n", SDL_GetError());
+        return;
+    }
+
+    MIX_SetTrackGain(musicTrack_.get(), 0.4f);
+
+    SDL_PropertiesID options = SDL_CreateProperties();
+    SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
+    if (MIX_PlayTrack(musicTrack_.get(), options) == false)
+        SDL_Log("[GameState::playSong]: can't play the music: %s", SDL_GetError());
+
+    SDL_DestroyProperties(options);
+}
+
 void GameState::run() {
     uint64_t previous = SDL_GetTicks();
 
+    playSong(bgSong_);
     while (isGameRunning()) {
         // compute the delta time.
         uint64_t now = SDL_GetTicks();
@@ -71,8 +99,7 @@ void GameState::render() {
     SDL_RenderClear(renderer);
 
     // load the court texture and draw it.
-    SDL_FRect dstRect = {0.0f, 0.0f, gameWindow_.getWindowWidth(), gameWindow_.getWindowHeight()};
-    SDL_RenderTexture(gameWindow_.getWindowRenderer(), bgCourt_, nullptr, &dstRect);
+    SDL_RenderTexture(gameWindow_.getWindowRenderer(), bgCourt_, nullptr, nullptr);
 
     SDL_RenderPresent(renderer);
 }

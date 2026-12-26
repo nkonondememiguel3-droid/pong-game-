@@ -7,9 +7,6 @@ struct Ball {
    public:
     Ball(SDL_Texture* texture);
 
-    Ball(const SDL_Texture&) = delete;
-    Ball& operator=(const SDL_Texture&) = delete;
-
    private:
     float x_, y_;
     float vx_, vy_;
