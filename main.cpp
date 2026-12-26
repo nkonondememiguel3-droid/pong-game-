@@ -6,7 +6,7 @@
 
 int main() {
     try {
-        GameState gameState{800, 650};
+        GameState gameState{800, 600};
 
         gameState.run();
     } catch (const std::exception& e) {

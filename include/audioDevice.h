@@ -12,14 +12,13 @@ class AudioDevice {
             throw std::runtime_error(std::format(
                 "[AudioDevice]: failed to initialize the mixer library. \n\t\terror: ({})",
                 SDL_GetError()));
+        }
 
-            mixer_ = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
-            if (mixer_ == nullptr) {
-                MIX_Quit();
-                throw std::runtime_error(
-                    std::format("[AudioDevice]: failed to create the mixer. \n\t\terror: ({})",
-                                SDL_GetError()));
-            }
+        mixer_ = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+        if (mixer_ == nullptr) {
+            MIX_Quit();
+            throw std::runtime_error(std::format(
+                "[AudioDevice]: failed to create the mixer. \n\t\terror: ({})", SDL_GetError()));
         }
     }
 

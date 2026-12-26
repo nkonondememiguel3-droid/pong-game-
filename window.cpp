@@ -9,7 +9,7 @@
 #include <format>
 #include <stdexcept>
 
-GameWindow::GameWindow(const float& windowWidth, const float& windowHeight) {
+GameWindow::GameWindow(const int& windowWidth, const int& windowHeight) {
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
 
@@ -22,6 +22,8 @@ GameWindow::GameWindow(const float& windowWidth, const float& windowHeight) {
 
     window_.reset(window);
     renderer_.reset(renderer);
+
+    SDL_SetRenderLogicalPresentation(renderer_.get(), 800, 600, SDL_LOGICAL_PRESENTATION_STRETCH);
 
     if (SDL_SetRenderVSync(renderer_.get(), 1) == false)
         SDL_Log("failed to enable the vertical synchronization. \n\t\terror: %s\n", SDL_GetError());

@@ -34,7 +34,7 @@ struct RendererDeleter {
 
 class GameWindow {
    public:
-    GameWindow(const float& windowWidth, const float& windowHeight);
+    GameWindow(const int& windowWidth, const int& windowHeight);
 
     GameWindow(const GameWindow&) = delete;
     GameWindow& operator=(const GameWindow&) = delete;

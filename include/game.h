@@ -7,7 +7,7 @@
 
 class GameState {
    public:
-    GameState(float windowWidth, float windowHeight);
+    GameState(int windowWidth, int windowHeight);
     ~GameState();
 
     bool isGameRunning() const { return this->isRunning_; }
@@ -19,6 +19,9 @@ class GameState {
     GameWindow gameWindow_;
     AudioDevice audioDevice_;
     Resource resource_;
+
+    SDL_Texture* bgCourt_;
+    MIX_Audio* bgSong_;
 
     bool isRunning_;
 
