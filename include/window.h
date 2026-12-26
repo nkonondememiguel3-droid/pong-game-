@@ -9,10 +9,8 @@ class GameWindow {
     GameWindow(const int& windowWidth, const int& windowHeight);
     ~GameWindow();
 
-    GameWindow(const GameWindow&) =
-        delete;  // this prevent code like: GameWindow gameWindow2 { gameWindow1 };
-    GameWindow& operator=(const GameWindow&) =
-        delete;  // this prevent code like: GameWindow gameWindow2 = gameWindow1;
+    GameWindow(const GameWindow&) = delete;
+    GameWindow& operator=(const GameWindow&) = delete;
 
     int getWindowWidth() const { return this->windowWidth_; }
     void setWindowWidth(int windowWidth) { this->windowWidth_ = windowWidth; }
@@ -24,6 +22,7 @@ class GameWindow {
     SDL_Window* getWindowWindow() const { return this->window_; }
 
    private:
+    // window_ & renderer_ are owned by GameWindow.
     SDL_Window* window_;
     SDL_Renderer* renderer_;
 

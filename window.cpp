@@ -4,7 +4,6 @@
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_render.h>
 
-#include <cstdio>
 #include <format>
 #include <stdexcept>
 #include <string>
