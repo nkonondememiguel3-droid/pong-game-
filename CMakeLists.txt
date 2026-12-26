@@ -9,7 +9,7 @@ find_package(SDL3 REQUIRED)
 find_package(SDL3_image REQUIRED)
 find_package(SDL3_mixer REQUIRED)
 
-add_executable(${PROJECT_NAME} main.cpp window.cpp game.cpp paddle.cpp circle.cpp ball.cpp resource.cpp)
+add_executable(${PROJECT_NAME} main.cpp window.cpp game.cpp paddle.cpp circle.cpp ball.cpp resource.cpp vector2d.cpp)
 target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra)
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3 SDL3_image::SDL3_image SDL3_mixer::SDL3_mixer)

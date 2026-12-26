@@ -6,6 +6,7 @@
 #include <memory>
 
 #include "audioDevice.h"
+#include "ball.h"
 #include "resource.h"
 #include "window.h"
 
@@ -33,12 +34,15 @@ class GameState {
     MIX_Audio* bgSong_;
     std::unique_ptr<MIX_Track, TrackDeleter> musicTrack_;
 
+    Ball ball_;
+
     bool isRunning_;
 
     void playSong(MIX_Audio* audio);
 
     void handleEvents();
     void update(float delta);
+    // bool collisionCheck();
     void render();
 };
 
