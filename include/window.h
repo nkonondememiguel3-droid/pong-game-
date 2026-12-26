@@ -12,7 +12,7 @@ struct SdlContext {
    public:
     SdlContext() {
         // initialize the sdl3 library.
-        if (SDL_Init(SDL_INIT_VIDEO) == false) {
+        if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) == false) {
             throw std::runtime_error(
                 std::format("failed to initialize the sdl library. error: {}\n", SDL_GetError()));
         }
@@ -34,16 +34,16 @@ struct RendererDeleter {
 
 class GameWindow {
    public:
-    GameWindow(const int& windowWidth, const int& windowHeight);
+    GameWindow(const float& windowWidth, const float& windowHeight);
 
     GameWindow(const GameWindow&) = delete;
     GameWindow& operator=(const GameWindow&) = delete;
 
-    int getWindowWidth() const { return this->windowWidth_; }
-    void setWindowWidth(int windowWidth) { this->windowWidth_ = windowWidth; }
+    float getWindowWidth() const { return this->windowWidth_; }
+    void setWindowWidth(float windowWidth) { this->windowWidth_ = windowWidth; }
 
-    int getWindowHeight() const { return this->windowHeight_; }
-    void setWindowHeight(int windowHeight) { this->windowHeight_ = windowHeight; }
+    float getWindowHeight() const { return this->windowHeight_; }
+    void setWindowHeight(float windowHeight) { this->windowHeight_ = windowHeight; }
 
     SDL_Renderer* getWindowRenderer() const { return this->renderer_.get(); }
     SDL_Window* getWindowWindow() const { return this->window_.get(); }
@@ -55,8 +55,8 @@ class GameWindow {
     std::unique_ptr<SDL_Window, WindowDeleter> window_;
     std::unique_ptr<SDL_Renderer, RendererDeleter> renderer_;
 
-    int windowWidth_;
-    int windowHeight_;
+    float windowWidth_;
+    float windowHeight_;
 };
 
 #endif  // GAME_WINDOW_H

@@ -5,7 +5,6 @@
 #include <SDL3/SDL_render.h>
 
 #include <array>
-#include <cstdint>
 
 constexpr int circleSegments = 900;
 

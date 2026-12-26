@@ -2,16 +2,19 @@
 
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_keycode.h>
+#include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_timer.h>
 
 #include <cstdint>
 
-#include "circle.h"
+#include "resource.h"
 #include "window.h"
 
-GameState::GameState(int windowWidth, int windowHeight)
-    : gameWindow_{windowWidth, windowHeight}, isRunning_{true}, ball_(50) {}
+GameState::GameState(float windowWidth, float windowHeight)
+    : gameWindow_{windowWidth, windowHeight},
+      isRunning_{true},
+      resource_(gameWindow_.getWindowRenderer(), audioDevice_.getMixer()) {}
 
 GameState::~GameState() {}
 
@@ -47,6 +50,11 @@ void GameState::handleEvents() {
             case SDL_EVENT_KEY_DOWN:
                 if (event.key.key == SDLK_ESCAPE) stopGame();
                 break;
+
+            case SDL_EVENT_WINDOW_RESIZED:
+                gameWindow_.setWindowWidth(event.window.data1);
+                gameWindow_.setWindowHeight(event.window.data2);
+                break;
         }
     }
 }
@@ -61,8 +69,10 @@ void GameState::render() {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_RenderClear(renderer);
 
-    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-    ball_.drawCircle(renderer, 100, 100);
+    // load the court texture and draw it.
+    SDL_Texture* bgCourt = resource_.getTexture("fancy-court.png");
+    SDL_FRect dstRect = {0.0f, 0.0f, gameWindow_.getWindowWidth(), gameWindow_.getWindowHeight()};
+    SDL_RenderTexture(gameWindow_.getWindowRenderer(), bgCourt, nullptr, &dstRect);
 
     SDL_RenderPresent(renderer);
 }

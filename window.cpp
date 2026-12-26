@@ -9,7 +9,7 @@
 #include <format>
 #include <stdexcept>
 
-GameWindow::GameWindow(const int& windowWidth, const int& windowHeight) {
+GameWindow::GameWindow(const float& windowWidth, const float& windowHeight) {
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
 
@@ -17,14 +17,14 @@ GameWindow::GameWindow(const int& windowWidth, const int& windowHeight) {
     if (SDL_CreateWindowAndRenderer("PongGame", windowWidth, windowHeight, SDL_WINDOW_RESIZABLE,
                                     &window, &renderer) == false) {
         throw std::runtime_error(
-            std::format("failed to create window/renderer. error: {}\n", SDL_GetError()));
+            std::format("failed to create window/renderer. \n\t\terror: {}\n", SDL_GetError()));
     }
 
     window_.reset(window);
     renderer_.reset(renderer);
 
     if (SDL_SetRenderVSync(renderer_.get(), 1) == false)
-        SDL_Log("failed to enable the vertical synchronization. error: %s\n", SDL_GetError());
+        SDL_Log("failed to enable the vertical synchronization. \n\t\terror: %s\n", SDL_GetError());
 
     this->windowWidth_ = windowWidth;
     this->windowHeight_ = windowHeight;

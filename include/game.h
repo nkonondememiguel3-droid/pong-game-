@@ -1,12 +1,13 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "circle.h"
+#include "audioDevice.h"
+#include "resource.h"
 #include "window.h"
 
 class GameState {
    public:
-    GameState(int windowWidth, int windowHeight);
+    GameState(float windowWidth, float windowHeight);
     ~GameState();
 
     bool isGameRunning() const { return this->isRunning_; }
@@ -16,9 +17,10 @@ class GameState {
 
    private:
     GameWindow gameWindow_;
-    bool isRunning_;
+    AudioDevice audioDevice_;
+    Resource resource_;
 
-    Circle ball_;
+    bool isRunning_;
 
     void handleEvents();
     void update(float delta);
