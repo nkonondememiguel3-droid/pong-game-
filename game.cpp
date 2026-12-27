@@ -14,9 +14,9 @@
 #include <algorithm>
 #include <cstdint>
 
-#include "ball.h"
-#include "point2d.h"
+// #include "ball.h"
 #include "resource.h"
+#include "vector2d.h"
 #include "window.h"
 
 GameState::GameState(int windowWidth, int windowHeight)
@@ -25,17 +25,20 @@ GameState::GameState(int windowWidth, int windowHeight)
       bgCourt_(resource_.getTexture("fancy-court.png")),
       bgSong_(resource_.getAudio("pong.mp3")),
       ball_(resource_.getTexture("fancy-ball.png"),
-            Vector2((windowWidth / 2.0f) - 16, (windowHeight / 2.0f) - 16)),
+            Vector2((windowWidth / 2.0f) - 16, (windowHeight / 2.0f) - 16),
+            Vector2{255.0f, 255.0f}),
+      paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f},
+                Vector2{200.0f, 200.0f}),
+      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{200.0f, 200.0f},
+                Vector2{200.0f, 200.0f}),
       isRunning_{true} {}
 
 GameState::~GameState() {}
 
 void GameState::playSong(MIX_Audio* audio) {
-    // bgSong_ =
-
     musicTrack_.reset(MIX_CreateTrack(audioDevice_.getMixer()));
     if (musicTrack_ == nullptr || (MIX_SetTrackAudio(musicTrack_.get(), audio) == false)) {
-        SDL_Log("[GameState::playSong]: music unavailable: %s\n", SDL_GetError());
+        SDL_Log("[GameState::playSong]: music unavailable: \n\t\terror: %s\n", SDL_GetError());
         return;
     }
 
@@ -44,7 +47,7 @@ void GameState::playSong(MIX_Audio* audio) {
     SDL_PropertiesID options = SDL_CreateProperties();
     SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
     if (MIX_PlayTrack(musicTrack_.get(), options) == false)
-        SDL_Log("[GameState::playSong]: can't play the music: %s", SDL_GetError());
+        SDL_Log("[GameState::playSong]: can't play the music: \n\t\terror: %s", SDL_GetError());
 
     SDL_DestroyProperties(options);
 }
@@ -83,20 +86,19 @@ void GameState::handleEvents() {
                 if (event.key.key == SDLK_ESCAPE) stopGame();
                 break;
 
-            case SDL_EVENT_WINDOW_RESIZED:
+            case SDL_EVENT_WINDOW_RESIZED: {
                 gameWindow_.setWindowWidth(event.window.data1);
                 gameWindow_.setWindowHeight(event.window.data2);
-                break;
+
+                // update the game here too.
+                // update(delta);
+
+            } break;
         }
     }
 }
 
-void GameState::update(float delta) {
-    float windowWidth = gameWindow_.getWindowWidth();
-    float windowHeight = gameWindow_.getWindowHeight();
-
-    ball_.update(std::min(delta, 0.5f), windowWidth, windowHeight);
-}
+void GameState::update(float delta) { ball_.update(std::min(delta, 0.5f)); }
 
 void GameState::render() {
     SDL_Renderer* renderer = gameWindow_.getWindowRenderer();
@@ -108,7 +110,9 @@ void GameState::render() {
     SDL_RenderTexture(gameWindow_.getWindowRenderer(), bgCourt_, nullptr, nullptr);
 
     // render the ball texture.
-    ball_.draw(gameWindow_.getWindowRenderer());
+    // ball_.draw(gameWindow_.getWindowRenderer());
+    paddle01_.draw(gameWindow_.getWindowRenderer());
+    paddle02_.draw(gameWindow_.getWindowRenderer());
 
     SDL_RenderPresent(renderer);
 }

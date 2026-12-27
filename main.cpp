@@ -10,7 +10,8 @@ int main() {
 
         gameState.run();
     } catch (const std::exception& e) {
-        std::cerr << "[main]: an error occured while running the program. error: \n\t" << e.what() << '\n';
+        std::cerr << "[main]: an error occured while running the program. error: \n\t" << e.what()
+                  << '\n';
 
         return EXIT_FAILURE;
     }

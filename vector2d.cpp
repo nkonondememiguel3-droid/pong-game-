@@ -1,4 +1,4 @@
-#include "point2d.h"
+#include "vector2d.h"
 
 Vector2::Vector2(float x, float y) : x(x), y(y) {}
 
@@ -8,5 +8,4 @@ Vector2& Vector2::operator+=(const Vector2& other) {
 
     return *this;
 }
-
 

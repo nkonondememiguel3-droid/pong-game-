@@ -3,7 +3,7 @@
 
 #include <SDL3/SDL_render.h>
 
-#include "point2d.h"
+#include "vector2d.h"
 
 struct Ball {
    public:

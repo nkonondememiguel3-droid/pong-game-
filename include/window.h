@@ -14,7 +14,8 @@ struct SdlContext {
         // initialize the sdl3 library.
         if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) == false) {
             throw std::runtime_error(
-                std::format("failed to initialize the sdl library. error: {}\n", SDL_GetError()));
+                std::format("[SdlContext]: failed to initialize the sdl library.\n\t\terror: {}\n",
+                            SDL_GetError()));
         }
     }
     ~SdlContext() { SDL_Quit(); }
@@ -35,6 +36,7 @@ struct RendererDeleter {
 class GameWindow {
    public:
     GameWindow(const int& windowWidth, const int& windowHeight);
+    ~GameWindow();
 
     GameWindow(const GameWindow&) = delete;
     GameWindow& operator=(const GameWindow&) = delete;

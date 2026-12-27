@@ -2,7 +2,7 @@
 
 #include <SDL3/SDL_render.h>
 
-#include "point2d.h"
+#include "vector2d.h"
 
 Ball::Ball(SDL_Texture* texture, const Vector2& position)
     : position_(position), velocity_(Vector2(250.0f, 250.0f)), ballTexture_(texture) {}
