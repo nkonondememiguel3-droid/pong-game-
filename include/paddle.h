@@ -22,6 +22,9 @@ class Paddle {
     void update(float delta, int direction, float boundaries);
     void draw(SDL_Renderer* renderer) const;
 
+    float getCenterY() const;
+    void setX(float x) { movable_.position_.x = x; }
+
     static constexpr float speed_ = 300.0f;
 
    private:

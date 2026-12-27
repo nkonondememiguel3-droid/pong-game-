@@ -14,6 +14,7 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 
 #include "paddle.h"
@@ -32,8 +33,6 @@ GameState::GameState(int windowWidth, int windowHeight)
       paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{758.0f, 200.0f}, true),
       isRunning_{true} {}
 
-GameState::~GameState() {}
-
 void GameState::playSong(MIX_Audio* audio) {
     musicTrack_.reset(MIX_CreateTrack(audioDevice_.getMixer()));
     if (musicTrack_ == nullptr || (MIX_SetTrackAudio(musicTrack_.get(), audio) == false)) {
@@ -51,7 +50,27 @@ void GameState::playSong(MIX_Audio* audio) {
     SDL_DestroyProperties(options);
 }
 
+void GameState::updateGameSize() {
+    SDL_Renderer* renderer = gameWindow_.getWindowRenderer();
+
+    int width = 0, height = 0;
+    if (SDL_GetRenderOutputSize(renderer, &width, &height) == false || height == 0) return;
+
+    // same shape as the window, but always gameHeight_ high, so nothing gets distorted.
+    gameWidth_ = std::max(1.0f, std::round(gameHeight_ * width / height));
+
+    if (SDL_SetRenderLogicalPresentation(renderer, static_cast<int>(gameWidth_),
+                                         static_cast<int>(gameHeight_),
+                                         SDL_LOGICAL_PRESENTATION_STRETCH) == false)
+        SDL_Log("[GameState::updateGameSize]: failed to set the game size: %s", SDL_GetError());
+
+    // keep the right paddle (32 wide) 10 pixels away from the right edge.
+    paddle02_.setX(gameWidth_ - 32.0f - 10.0f);
+}
+
 void GameState::run() {
+    updateGameSize();
+
     uint64_t previous = SDL_GetTicks();
 
     playSong(bgSong_);
@@ -85,22 +104,14 @@ void GameState::handleEvents() {
                 if (event.key.key == SDLK_ESCAPE) stopGame();
                 break;
 
-            case SDL_EVENT_WINDOW_RESIZED: {
-                gameWindow_.setWindowWidth(event.window.data1);
-                gameWindow_.setWindowHeight(event.window.data2);
-
-                // update the game here too.
-                // update(delta);
-
-            } break;
+            case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+                updateGameSize();
+                break;
         }
     }
 }
 
 void GameState::update(float delta) {
-    int posWidth = gameWindow_.getWindowWidth();
-    int posHeight = gameWindow_.getWindowHeight();
-
     delta = std::min(delta, 0.05f);
 
     const bool* keys = SDL_GetKeyboardState(nullptr);
@@ -108,11 +119,15 @@ void GameState::update(float delta) {
 
     if (keys[SDL_SCANCODE_UP] == true) direction += PADDLE_DIR_UP;
     if (keys[SDL_SCANCODE_DOWN] == true) direction += PADDLE_DIR_DOWN;
-    paddle01_.update(delta, direction, posHeight);
+    paddle01_.update(delta, direction, gameHeight_);
 
     int computerDirection = PADDLE_DIR_STILL;
+    float difference = ball_.getCenterY() - paddle02_.getCenterY();
+    if (difference > 10.0f) computerDirection += PADDLE_DIR_DOWN;
+    if (difference < -10.0f) computerDirection += PADDLE_DIR_UP;
+    paddle02_.update(delta, computerDirection, gameHeight_);
 
-    ball_.update(delta, posWidth, posHeight);
+    ball_.update(delta, gameWidth_, gameHeight_);
 }
 
 void GameState::render() {
@@ -126,8 +141,8 @@ void GameState::render() {
 
     // render the ball texture.
     ball_.draw(gameWindow_.getWindowRenderer());
-    // paddle01_.draw(gameWindow_.getWindowRenderer());
     paddle01_.draw(gameWindow_.getWindowRenderer());
+    paddle02_.draw(gameWindow_.getWindowRenderer());
 
     SDL_RenderPresent(renderer);
 }

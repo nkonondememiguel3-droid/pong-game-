@@ -25,6 +25,9 @@ struct Movable {
         SDL_RenderTexture(renderer, objTexture_, nullptr, &fRect);
     }
 
+    float getCenterY() const { return position_.y + size_.y / 2.0f; }
+    float getCenterX() const { return position_.x + size_.x / 2.0f; }
+
     void update(float delta) { position_ += velocity_ * delta; }
 };
 

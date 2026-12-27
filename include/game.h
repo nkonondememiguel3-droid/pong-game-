@@ -19,7 +19,6 @@ struct TrackDeleter {
 class GameState {
    public:
     GameState(int windowWidth, int windowHeight);
-    ~GameState();
 
     bool isGameRunning() const { return this->isRunning_; }
     void stopGame() { this->isRunning_ = false; }
@@ -42,8 +41,13 @@ class GameState {
 
     bool isRunning_;
 
+    // the size of the game world: the height is fixed and the width follows the window's shape.
+    static constexpr float gameHeight_ = 600.0f;
+    float gameWidth_ = 800.0f;
+
     void playSong(MIX_Audio* audio);
 
+    void updateGameSize();
     void handleEvents();
     void update(float delta);
     // bool collisionCheck();

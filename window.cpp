@@ -24,8 +24,6 @@ GameWindow::GameWindow(const int& windowWidth, const int& windowHeight) {
     window_.reset(window);
     renderer_.reset(renderer);
 
-    // SDL_SetRenderLogicalPresentation(renderer_.get(), 800, 600,
-    // SDL_LOGICAL_PRESENTATION_STRETCH);
     if (SDL_SetRenderVSync(renderer_.get(), 1) == false)
         SDL_Log(
             "[GameWindow::GameWindow]: failed to enable the vertical synchronization. \n\t\terror: "

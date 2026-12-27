@@ -13,10 +13,11 @@ Paddle::Paddle(SDL_Texture* texture, const Vector2& position, bool isComputer)
 void Paddle::update(float delta, int direction, float boundaries) {
     movable_.velocity_.y = direction * speed_;
     movable_.update(delta);
-    // std::clamp(movable_.position_.y, 0.0f, boundaries - movable_.size_.y);
     movable_.position_.y =
         std::min(std::max(movable_.position_.y, 0.0f), boundaries - movable_.size_.y);
 }
 
 void Paddle::draw(SDL_Renderer* renderer) const { movable_.draw(renderer); }
+
+float Paddle::getCenterY() const { return movable_.getCenterY(); }
 

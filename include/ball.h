@@ -13,11 +13,7 @@ struct Ball {
     void update(float delta, float boundaryWidth, float boundaryHeight);
     void draw(SDL_Renderer* renderer) const;
 
-    // Vector2 getPosition() const { return position_; }
-    // void setPosition(const Vector2& newPos) {
-    //     position_.x = newPos.x;
-    //     position_.y = newPos.y;
-    // }
+    float getCenterY() const { return movable_.getCenterY(); }
 
    private:
     Movable movable_;
