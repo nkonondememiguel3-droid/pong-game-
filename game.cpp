@@ -2,31 +2,24 @@
 
 #include <SDL3/SDL_error.h>
 #include <SDL3/SDL_events.h>
+#include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL_log.h>
 #include <SDL3/SDL_process.h>
 #include <SDL3/SDL_properties.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
+#include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_timer.h>
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include <algorithm>
 #include <cstdint>
 
+#include "paddle.h"
 #include "resource.h"
 #include "vector2d.h"
 #include "window.h"
-
-/*! \enum PaddleDirection
- *
- *  the different direction of the paddle.
- */
-enum PaddleDirection {
-    PADDLE_DIR_UP,
-    PADDLE_DIR_DOWN,
-    PADDLE_DIR_STILL,
-};
 
 GameState::GameState(int windowWidth, int windowHeight)
     : gameWindow_{windowWidth, windowHeight},
@@ -36,7 +29,7 @@ GameState::GameState(int windowWidth, int windowHeight)
       ball_(resource_.getTexture("fancy-ball.png"),
             Vector2{((float)windowWidth / 2) - 16.0f, ((float)windowHeight / 2) - 16.0f}),
       paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f}),
-      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{200.0f, 200.0f}, true),
+      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{758.0f, 200.0f}, true),
       isRunning_{true} {}
 
 GameState::~GameState() {}
@@ -108,7 +101,18 @@ void GameState::update(float delta) {
     int posWidth = gameWindow_.getWindowWidth();
     int posHeight = gameWindow_.getWindowHeight();
 
-    ball_.update(std::min(delta, 0.05f), posWidth, posHeight);
+    delta = std::min(delta, 0.05f);
+
+    const bool* keys = SDL_GetKeyboardState(nullptr);
+    int direction = PADDLE_DIR_STILL;
+
+    if (keys[SDL_SCANCODE_UP] == true) direction += PADDLE_DIR_UP;
+    if (keys[SDL_SCANCODE_DOWN] == true) direction += PADDLE_DIR_DOWN;
+    paddle01_.update(delta, direction, posHeight);
+
+    int computerDirection = PADDLE_DIR_STILL;
+
+    ball_.update(delta, posWidth, posHeight);
 }
 
 void GameState::render() {
@@ -123,7 +127,7 @@ void GameState::render() {
     // render the ball texture.
     ball_.draw(gameWindow_.getWindowRenderer());
     // paddle01_.draw(gameWindow_.getWindowRenderer());
-    // paddle02_.draw(gameWindow_.getWindowRenderer());
+    paddle01_.draw(gameWindow_.getWindowRenderer());
 
     SDL_RenderPresent(renderer);
 }

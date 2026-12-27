@@ -36,8 +36,3 @@ GameWindow::GameWindow(const int& windowWidth, const int& windowHeight) {
     this->windowHeight_ = windowHeight;
 }
 
-GameWindow::~GameWindow() {
-    // window_.reset();
-    // renderer_.reset();
-}
-
