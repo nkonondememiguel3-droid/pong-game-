@@ -1,15 +1,20 @@
 #ifndef PADDLE_H
 #define PADDLE_H
 
+#include <SDL3/SDL_render.h>
+#include "movable.h"
 #include "vector2d.h"
 
 class Paddle {
    public:
-    Paddle();
+    Paddle(SDL_Texture* texture, const Vector2& position, bool isComputer = false);
+
+    void update(float delta, Vector2& boundaries);
+    void draw() const;
 
    private:
-    Vector2 position;
-    Vector2 velocity;
+    Movable movable_;
+    bool isComputer_;
 };
 
 #endif  // PADDLE_H

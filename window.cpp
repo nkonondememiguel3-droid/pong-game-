@@ -37,7 +37,7 @@ GameWindow::GameWindow(const int& windowWidth, const int& windowHeight) {
 }
 
 GameWindow::~GameWindow() {
-    window_.reset();
-    renderer_.reset();
+    // window_.reset();
+    // renderer_.reset();
 }
 

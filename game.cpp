@@ -25,12 +25,9 @@ GameState::GameState(int windowWidth, int windowHeight)
       bgCourt_(resource_.getTexture("fancy-court.png")),
       bgSong_(resource_.getAudio("pong.mp3")),
       ball_(resource_.getTexture("fancy-ball.png"),
-            Vector2((windowWidth / 2.0f) - 16, (windowHeight / 2.0f) - 16),
-            Vector2{255.0f, 255.0f}),
-      paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f},
-                Vector2{200.0f, 200.0f}),
-      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{200.0f, 200.0f},
-                Vector2{200.0f, 200.0f}),
+            Vector2{((float)windowWidth / 2) - 16.0f, ((float)windowHeight / 2) - 16.0f}),
+      paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f}),
+      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{200.0f, 200.0f}, true),
       isRunning_{true} {}
 
 GameState::~GameState() {}
@@ -98,7 +95,12 @@ void GameState::handleEvents() {
     }
 }
 
-void GameState::update(float delta) { ball_.update(std::min(delta, 0.5f)); }
+void GameState::update(float delta) {
+    int posWidth = gameWindow_.getWindowWidth();
+    int posHeight = gameWindow_.getWindowHeight();
+
+    ball_.update(std::min(delta, 0.05f), posWidth, posHeight);
+}
 
 void GameState::render() {
     SDL_Renderer* renderer = gameWindow_.getWindowRenderer();
@@ -110,9 +112,9 @@ void GameState::render() {
     SDL_RenderTexture(gameWindow_.getWindowRenderer(), bgCourt_, nullptr, nullptr);
 
     // render the ball texture.
-    // ball_.draw(gameWindow_.getWindowRenderer());
-    paddle01_.draw(gameWindow_.getWindowRenderer());
-    paddle02_.draw(gameWindow_.getWindowRenderer());
+    ball_.draw(gameWindow_.getWindowRenderer());
+    // paddle01_.draw(gameWindow_.getWindowRenderer());
+    // paddle02_.draw(gameWindow_.getWindowRenderer());
 
     SDL_RenderPresent(renderer);
 }

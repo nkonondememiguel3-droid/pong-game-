@@ -6,8 +6,8 @@
 #include <memory>
 
 #include "audioDevice.h"
-// #include "ball.h"
-#include "movable.h"
+#include "ball.h"
+#include "paddle.h"
 #include "resource.h"
 #include "window.h"
 
@@ -36,9 +36,9 @@ class GameState {
     std::unique_ptr<MIX_Track, TrackDeleter> musicTrack_;
 
     // Ball ball_;
-    Movable ball_;
-    Movable paddle01_;
-    Movable paddle02_;
+    Ball ball_;
+    Paddle paddle01_;
+    Paddle paddle02_;
 
     bool isRunning_;
 
