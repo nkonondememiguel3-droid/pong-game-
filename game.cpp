@@ -14,10 +14,19 @@
 #include <algorithm>
 #include <cstdint>
 
-// #include "ball.h"
 #include "resource.h"
 #include "vector2d.h"
 #include "window.h"
+
+/*! \enum PaddleDirection
+ *
+ *  the different direction of the paddle.
+ */
+enum PaddleDirection {
+    PADDLE_DIR_UP,
+    PADDLE_DIR_DOWN,
+    PADDLE_DIR_STILL,
+};
 
 GameState::GameState(int windowWidth, int windowHeight)
     : gameWindow_{windowWidth, windowHeight},
