@@ -3,6 +3,8 @@
 
 #include <SDL3/SDL_render.h>
 
+#include <cmath>
+
 #include "movable.h"
 #include "vector2d.h"
 
@@ -15,7 +17,11 @@ struct Ball {
 
     float getCenterY() const { return movable_.getCenterY(); }
     float getCenterX() const { return movable_.getCenterX(); }
-    Vector2& getSize() { return movable_.size_; }
+    const Vector2& getSize() const { return movable_.size_; }
+
+    // set the direction instead of flipping it, so the ball can't get stuck in a paddle.
+    void bounceRight() { movable_.velocity_.x = std::abs(movable_.velocity_.x); }
+    void bounceLeft() { movable_.velocity_.x = -std::abs(movable_.velocity_.x); }
 
    private:
     Movable movable_;

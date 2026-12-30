@@ -1,5 +1,5 @@
-#ifndef paddle_h
-#define paddle_h
+#ifndef PADDLE_H
+#define PADDLE_H
 
 #include <SDL3/SDL_render.h>
 
@@ -14,7 +14,7 @@ enum PaddleDirection {
 
 class Paddle {
    public:
-    Paddle(SDL_Texture* texture, const Vector2& position, const Vector2& paddleDimensins);
+    Paddle(SDL_Texture* texture, const Vector2& position, const Vector2& paddleDimensions);
 
     void update(float delta, int direction, float boundaries);
     void draw(SDL_Renderer* renderer) const;
@@ -22,14 +22,13 @@ class Paddle {
     float getCenterY() const;
     void setX(float x) { movable_.position_.x = x; }
 
-    Vector2& getPaddlePosition() { return movable_.position_; }
-    Vector2& getPaddleSize() { return movable_.position_; }
+    const Vector2& getPaddlePosition() const { return movable_.position_; }
+    const Vector2& getPaddleSize() const { return movable_.size_; }
 
     static constexpr float speed_ = 300.0f;
 
    private:
     Movable movable_;
-    bool isComputer_;
 };
 
 #endif  // PADDLE_H

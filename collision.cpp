@@ -6,18 +6,16 @@
 #include "paddle.h"
 #include "vector2d.h"
 
-Collision::Collision(Paddle& paddle, Ball& ball) : paddle_(paddle), ball_(ball) {}
-
-bool Collision::collide() {
+bool collide(const Paddle& paddle, const Ball& ball) {
     /*we are checking for collision between the game ball and one of the game
       paddle. Right now the ball is kinda of a square but we are going to treat
       it as a typical circle.*/
 
-    Vector2& paddlePosition = paddle_.getPaddlePosition();
-    float ballCenterX = ball_.getCenterX();
-    float ballCenterY = ball_.getCenterY();
-    Vector2& ballDimensions = ball_.getSize();
-    Vector2& paddleDimensions = paddle_.getPaddleSize();
+    const Vector2& paddlePosition = paddle.getPaddlePosition();
+    const Vector2& paddleDimensions = paddle.getPaddleSize();
+    float ballCenterX = ball.getCenterX();
+    float ballCenterY = ball.getCenterY();
+    float ballRadius = ball.getSize().y / 2.0f;  // the size is the diameter.
 
     /* first step is figure out which edge is the circle closest to */
     float closeX = ballCenterX;
@@ -37,11 +35,11 @@ bool Collision::collide() {
        circle */
     float distX = closeX - ballCenterX;
     float distY = closeY - ballCenterY;
-    float distance = std::sqrtf((distX * distX) + (distY * distY));
+    float distance = std::sqrt((distX * distX) + (distY * distY));
 
-    /* final step, check for collision between the distance and the ball */
-    if (distance <= ballDimensions.y)  // ballDimensions.y being the ball radius
-        return true;
+    /* final step, the ball touches the paddle when the distance is not bigger
+       than its radius */
+    if (distance <= ballRadius) return true;
 
     return false;
 }

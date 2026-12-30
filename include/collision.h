@@ -1,18 +1,10 @@
-#ifndef collision_h
-#define collision_h
+#ifndef COLLISION_H
+#define COLLISION_H
 
 #include "ball.h"
 #include "paddle.h"
 
-class Collision {
-   public:
-    Collision(Paddle& paddle, Ball& ball);
+// returns true when the ball touches the paddle.
+bool collide(const Paddle& paddle, const Ball& ball);
 
-    bool collide();
-
-   private:
-    Paddle paddle_;
-    Ball ball_;
-};
-
-#endif  // collision_h
+#endif  // COLLISION_H

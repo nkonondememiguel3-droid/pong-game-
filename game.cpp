@@ -5,7 +5,6 @@
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL_log.h>
-#include <SDL3/SDL_process.h>
 #include <SDL3/SDL_properties.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
@@ -31,9 +30,9 @@ GameState::GameState(int windowWidth, int windowHeight)
       ball_(resource_.getTexture("fancy-ball.png"),
             Vector2{((float)windowWidth / 2) - 16.0f, ((float)windowHeight / 2) - 16.0f}),
       paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f},
-                Vector2{32.0f, 32.0f}),
+                Vector2{32.0f, 128.0f}),
       paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{758.0f, 200.0f},
-                Vector2{32.0f, 32.0f}),
+                Vector2{32.0f, 128.0f}),
       isRunning_{true} {}
 
 void GameState::playSong(MIX_Audio* audio) {
@@ -116,17 +115,6 @@ void GameState::handleEvents() {
 void GameState::update(float delta) {
     delta = std::min(delta, 0.05f);
 
-    /* check for collision */
-    Collision colSys{paddle01_, ball_};
-    if (colSys.collide()) {
-        SDL_Log("paddle01_ collided with the ball");
-    }
-
-    Collision colSys2{paddle02_, ball_};
-    if (colSys2.collide()) {
-        SDL_Log("padde02_ collided with the ball");
-    }
-
     ball_.update(delta, gameWidth_, gameHeight_);
 
     // get the keyboard state.
@@ -145,6 +133,10 @@ void GameState::update(float delta) {
     if (difference > 10.0f) computerDirection += PADDLE_DIR_DOWN;
     if (difference < -10.0f) computerDirection += PADDLE_DIR_UP;
     paddle02_.update(delta, computerDirection, gameHeight_);
+
+    /* check for collisions, once everything has moved. */
+    if (collide(paddle01_, ball_)) ball_.bounceRight();
+    if (collide(paddle02_, ball_)) ball_.bounceLeft();
 }
 
 void GameState::render() {

@@ -4,6 +4,7 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include <format>
+#include <stdexcept>
 #include <string>
 
 class AudioDevice {

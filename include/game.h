@@ -34,7 +34,6 @@ class GameState {
     MIX_Audio* bgSong_;
     std::unique_ptr<MIX_Track, TrackDeleter> musicTrack_;
 
-    // Ball ball_;
     Ball ball_;
     Paddle paddle01_;
     Paddle paddle02_;
@@ -50,7 +49,6 @@ class GameState {
     void updateGameSize();
     void handleEvents();
     void update(float delta);
-    // bool collisionCheck();
     void render();
 };
 

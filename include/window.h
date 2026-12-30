@@ -7,6 +7,7 @@
 
 #include <format>
 #include <memory>
+#include <stdexcept>
 
 struct SdlContext {
    public:

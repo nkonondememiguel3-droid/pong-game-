@@ -7,6 +7,7 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include <format>
+#include <stdexcept>
 
 Resource::Resource(SDL_Renderer* renderer, MIX_Mixer* mixer) : renderer_(renderer), mixer_(mixer) {
     const char* basePath = SDL_GetBasePath();
