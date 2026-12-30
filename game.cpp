@@ -29,8 +29,10 @@ GameState::GameState(int windowWidth, int windowHeight)
       bgSong_(resource_.getAudio("pong.mp3")),
       ball_(resource_.getTexture("fancy-ball.png"),
             Vector2{((float)windowWidth / 2) - 16.0f, ((float)windowHeight / 2) - 16.0f}),
-      paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f}),
-      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{758.0f, 200.0f}, true),
+      paddle01_(resource_.getTexture("fancy-paddle-blue.png"), Vector2{10.0f, 10.0f},
+                Vector2{32.0f, 32.0f}),
+      paddle02_(resource_.getTexture("fancy-paddle-green.png"), Vector2{758.0f, 200.0f},
+                Vector2{32.0f, 32.0f}),
       isRunning_{true} {}
 
 void GameState::playSong(MIX_Audio* audio) {
@@ -94,7 +96,6 @@ void GameState::run() {
 void GameState::handleEvents() {
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
-        // if (event.type == SDL_EVENT_QUIT) stopGame();
         switch (event.type) {
             case SDL_EVENT_QUIT:
                 stopGame();
@@ -114,11 +115,15 @@ void GameState::handleEvents() {
 void GameState::update(float delta) {
     delta = std::min(delta, 0.05f);
 
+    // get the keyboard state.
     const bool* keys = SDL_GetKeyboardState(nullptr);
     int direction = PADDLE_DIR_STILL;
 
-    if (keys[SDL_SCANCODE_UP] == true) direction += PADDLE_DIR_UP;
-    if (keys[SDL_SCANCODE_DOWN] == true) direction += PADDLE_DIR_DOWN;
+    if ((keys[SDL_SCANCODE_UP] == true) || (keys[SDL_SCANCODE_K] == true))
+        direction += PADDLE_DIR_UP;
+    if ((keys[SDL_SCANCODE_DOWN] == true) || (keys[SDL_SCANCODE_J] == true))
+        direction += PADDLE_DIR_DOWN;
+
     paddle01_.update(delta, direction, gameHeight_);
 
     int computerDirection = PADDLE_DIR_STILL;

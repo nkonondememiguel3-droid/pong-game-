@@ -14,11 +14,13 @@ struct Ball {
     void draw(SDL_Renderer* renderer) const;
 
     float getCenterY() const { return movable_.getCenterY(); }
+    float getCenterX() const { return movable_.getCenterX(); }
+    Vector2& getSize() { return movable_.size_; }
 
    private:
     Movable movable_;
     static constexpr float size_ = 32.0f;
 };
 
-#endif /* BALL_H */
+#endif  // BALL_H
 

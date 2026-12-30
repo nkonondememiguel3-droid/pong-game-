@@ -6,9 +6,8 @@
 
 #include "vector2d.h"
 
-Paddle::Paddle(SDL_Texture* texture, const Vector2& position, bool isComputer)
-    : movable_{position, Vector2{0.0f, 0.0f}, Vector2{32.0f, 128.0f}, texture},
-      isComputer_(isComputer) {}
+Paddle::Paddle(SDL_Texture* texture, const Vector2& position, const Vector2& paddleDimensions)
+    : movable_{position, Vector2{0.0f, 0.0f}, paddleDimensions, texture} {}
 
 void Paddle::update(float delta, int direction, float boundaries) {
     movable_.velocity_.y = direction * speed_;

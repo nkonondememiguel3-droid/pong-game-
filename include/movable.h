@@ -6,14 +6,6 @@
 
 #include "vector2d.h"
 
-// a struct that represent our object in the game.
-// an object typically have:
-//      a position
-//      a velocity
-// it can be:
-//      drawn
-//      updated
-// class GameObject {
 struct Movable {
     Vector2 position_;
     Vector2 velocity_;
