@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdint>
 
+#include "collision.h"
 #include "paddle.h"
 #include "resource.h"
 #include "vector2d.h"
@@ -115,6 +116,19 @@ void GameState::handleEvents() {
 void GameState::update(float delta) {
     delta = std::min(delta, 0.05f);
 
+    /* check for collision */
+    Collision colSys{paddle01_, ball_};
+    if (colSys.collide()) {
+        SDL_Log("paddle01_ collided with the ball");
+    }
+
+    Collision colSys2{paddle02_, ball_};
+    if (colSys2.collide()) {
+        SDL_Log("padde02_ collided with the ball");
+    }
+
+    ball_.update(delta, gameWidth_, gameHeight_);
+
     // get the keyboard state.
     const bool* keys = SDL_GetKeyboardState(nullptr);
     int direction = PADDLE_DIR_STILL;
@@ -131,8 +145,6 @@ void GameState::update(float delta) {
     if (difference > 10.0f) computerDirection += PADDLE_DIR_DOWN;
     if (difference < -10.0f) computerDirection += PADDLE_DIR_UP;
     paddle02_.update(delta, computerDirection, gameHeight_);
-
-    ball_.update(delta, gameWidth_, gameHeight_);
 }
 
 void GameState::render() {
